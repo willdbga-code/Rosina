@@ -1,0 +1,1196 @@
+/* CSS do Projeto Anamnese Rosina Del Barrio */
+
+/* Variáveis de Design System - Cores Quentes & Confortáveis (Beatriz Milhazes & Post-Modern Taxista) */
+:root {
+    --font-primary: 'Plus Jakarta Sans', sans-serif;
+    --font-display: 'Playfair Display', serif;
+
+    /* Base Font Size para Acessibilidade */
+    --base-font-size: 100%; /* 16px por padrão, ajustável */
+
+    /* Cores Quentes */
+    --color-bg: #FBF9F4;          /* Creme suave */
+    --color-charcoal: #2B2A27;    /* Texto principal e linhas estruturais */
+    --color-mustard: #E5A93C;     /* Destaque "taxista" */
+    --color-terracotta: #C85A32;  /* Botões principais e títulos */
+    --color-coral: #E77A61;       /* Destaques secundários */
+    --color-olive: #606C38;       /* Equilíbrio/Saúde */
+    --color-sage: #A3B18A;        /* Verde suave */
+    --color-border: #2B2A27;
+    
+    /* Cores das etapas */
+    --color-step-1: #C85A32;
+    --color-step-2: #E5A93C;
+    --color-step-3: #E77A61;
+    --color-step-4: #606C38;
+    --color-step-5: #A3B18A;
+    --color-step-6: #C85A32;
+
+    /* Grid Shadows pós-modernas */
+    --neo-shadow: 6px 6px 0px var(--color-charcoal);
+    --neo-shadow-hover: 10px 10px 0px var(--color-charcoal);
+    --neo-shadow-sm: 4px 4px 0px var(--color-charcoal);
+    --border-width: 3px;
+    --border-radius: 12px;
+}
+
+/* Configuração de Acessibilidade: Alto Contraste */
+body.high-contrast {
+    --color-bg: #000000;
+    --color-charcoal: #FFFFFF;
+    --color-mustard: #FFFF00;
+    --color-terracotta: #FFFF00;
+    --color-coral: #00FFFF;
+    --color-olive: #00FF00;
+    --color-sage: #00FF00;
+    --color-border: #FFFFFF;
+    --neo-shadow: 6px 6px 0px #FFFFFF;
+    --neo-shadow-hover: 8px 8px 0px #FFFFFF;
+    --neo-shadow-sm: 3px 3px 0px #FFFFFF;
+}
+
+/* Reset Geral */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: var(--base-font-size);
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--color-bg);
+    color: var(--color-charcoal);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+    padding-bottom: 2rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Elementos Ocultos para Leitores de Tela */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Fundo Beatriz Milhazes - Camadas de Profundidade */
+.milhazes-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0.15;
+    transition: opacity 0.3s ease;
+}
+
+body.high-contrast .milhazes-background {
+    display: none; /* Desativa no alto contraste para evitar distrações */
+}
+
+/* Círculos e Listras Geométricas Estilo Beatriz Milhazes */
+.milhazes-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 4px solid var(--color-charcoal);
+    mix-blend-mode: multiply;
+}
+
+.circle-1 {
+    width: 400px;
+    height: 400px;
+    background-color: var(--color-mustard);
+    top: -100px;
+    right: -100px;
+}
+
+.circle-2 {
+    width: 300px;
+    height: 300px;
+    background-color: var(--color-terracotta);
+    bottom: -50px;
+    left: -50px;
+}
+
+.circle-3 {
+    width: 250px;
+    height: 250px;
+    border: 20px double var(--color-coral);
+    top: 40%;
+    right: 15%;
+}
+
+.circle-4 {
+    width: 120px;
+    height: 120px;
+    background-color: var(--color-olive);
+    bottom: 30%;
+    left: 10%;
+}
+
+.milhazes-stripe {
+    position: absolute;
+    background-color: var(--color-charcoal);
+    opacity: 0.3;
+}
+
+.stripe-1 {
+    width: 4px;
+    height: 100%;
+    left: 20%;
+    transform: rotate(15deg);
+}
+
+.stripe-2 {
+    width: 20px;
+    height: 100%;
+    right: 25%;
+    transform: rotate(-30deg);
+    background: repeating-linear-gradient(
+        45deg,
+        var(--color-mustard),
+        var(--color-mustard) 10px,
+        var(--color-charcoal) 10px,
+        var(--color-charcoal) 20px
+    );
+}
+
+/* Barra Superior de Acessibilidade */
+.accessibility-bar {
+    background-color: var(--color-charcoal);
+    color: var(--color-bg);
+    padding: 0.75rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.accessibility-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.accessibility-title {
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.accessibility-controls {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.acc-btn {
+    background: var(--color-bg);
+    color: var(--color-charcoal);
+    border: 2px solid var(--color-bg);
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-family: var(--font-primary);
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: all 0.2s ease;
+}
+
+.acc-btn .icon {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+.acc-btn:hover, .acc-btn:focus {
+    background-color: var(--color-mustard);
+    border-color: var(--color-charcoal);
+    outline: none;
+}
+
+.acc-btn.active {
+    background-color: var(--color-mustard);
+    border-color: var(--color-charcoal);
+    box-shadow: inset 0px 2px 4px rgba(0,0,0,0.15);
+}
+
+.font-indicator {
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+/* Layout Principal */
+.main-layout {
+    max-width: 1200px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 2.5rem;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .main-layout {
+        grid-template-columns: 1fr;
+        margin: 1.5rem auto;
+    }
+}
+
+/* Coluna 1: Apresentação de Rosina (Profile Card) */
+.profile-card {
+    background-color: var(--color-bg);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--border-radius);
+    padding: 2.5rem;
+    box-shadow: var(--neo-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: var(--neo-shadow-hover);
+}
+
+/* Moldura Beatriz Milhazes para a Foto */
+.profile-frame {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    position: relative;
+    background-color: var(--color-sage);
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(1.1) contrast(1.05);
+    display: block;
+}
+
+.profile-decorative-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 15px double rgba(43, 42, 39, 0.2);
+    pointer-events: none;
+}
+
+.profile-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.profile-title {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--color-charcoal);
+}
+
+.accent-text {
+    color: var(--color-terracotta);
+    display: block;
+    font-style: italic;
+}
+
+.profile-subtitle {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-olive);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 2px dashed var(--color-border);
+    padding-bottom: 0.5rem;
+}
+
+.profile-description {
+    font-size: 1rem;
+    color: var(--color-charcoal);
+    line-height: 1.5;
+}
+
+.profile-badge {
+    background-color: var(--color-mustard);
+    color: var(--color-charcoal);
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--color-border);
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: var(--neo-shadow-sm);
+}
+
+.inline-icon {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+/* Coluna 2: Container do Formulário */
+.form-container {
+    background-color: var(--color-bg);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--border-radius);
+    padding: 2.5rem;
+    box-shadow: var(--neo-shadow);
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+@media (max-width: 600px) {
+    .profile-card, .form-container {
+        padding: 1.5rem;
+    }
+}
+
+/* Barra de Progresso */
+.progress-bar-container {
+    margin-bottom: 2rem;
+}
+
+.progress-steps {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.progress-indicator-text {
+    font-weight: 800;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-terracotta);
+}
+
+.progress-bar-track {
+    width: 100%;
+    height: 12px;
+    background-color: rgba(43, 42, 39, 0.1);
+    border: 2px solid var(--color-border);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background-color: var(--color-terracotta);
+    width: 16.6%;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Etapas do Formulário (Ocultas por padrão) */
+.form-step {
+    display: none;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.form-step.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Cabeçalho da Etapa */
+.step-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.step-icon-bg {
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--color-border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--neo-shadow-sm);
+}
+
+.step-header-icon {
+    width: 24px;
+    height: 24px;
+    fill: var(--color-charcoal);
+}
+
+.step-title {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-charcoal);
+}
+
+/* Blocos de Cores Sólidas (Pós-Moderno Memphis) */
+.color-block-1 { background-color: var(--color-mustard); }
+.color-block-2 { background-color: var(--color-coral); }
+.color-block-3 { background-color: var(--color-sage); }
+.color-block-4 { background-color: var(--color-terracotta); }
+.color-block-5 { background-color: var(--color-olive); }
+.color-block-6 { background-color: var(--color-mustard); }
+
+/* Corpo da Etapa */
+.step-body {
+    margin-bottom: 2rem;
+}
+
+/* Estilização da LGPD */
+.lgpd-text {
+    font-size: 0.95rem;
+    background-color: rgba(43, 42, 39, 0.04);
+    border-left: 5px solid var(--color-terracotta);
+    padding: 1rem 1.25rem;
+    border-radius: 6px;
+    margin-bottom: 1.5rem;
+}
+
+.consent-checkbox-wrapper {
+    padding: 0.75rem 0;
+}
+
+.custom-checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.custom-checkbox-label input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.checkbox-box {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--color-border);
+    border-radius: 6px;
+    background-color: var(--color-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: all 0.15s ease;
+}
+
+.custom-checkbox-label input[type="checkbox"]:checked ~ .checkbox-box {
+    background-color: var(--color-mustard);
+}
+
+.custom-checkbox-label input[type="checkbox"]:checked ~ .checkbox-box::after {
+    content: "";
+    width: 10px;
+    height: 6px;
+    border-left: 2px solid var(--color-charcoal);
+    border-bottom: 2px solid var(--color-charcoal);
+    transform: rotate(-45deg);
+    margin-bottom: 2px;
+}
+
+.custom-checkbox-label:hover .checkbox-box,
+.custom-checkbox-label input[type="checkbox"]:focus ~ .checkbox-box {
+    border-color: var(--color-terracotta);
+    box-shadow: 0 0 0 3px rgba(200, 90, 50, 0.2);
+}
+
+/* Campos de Identificação */
+.grid-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.input-group label {
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-charcoal);
+}
+
+.input-group input[type="text"],
+.input-group input[type="tel"] {
+    width: 100%;
+    padding: 0.9rem 1.25rem;
+    border: 2px solid var(--color-border);
+    border-radius: 8px;
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    background-color: var(--color-bg);
+    color: var(--color-charcoal);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--color-terracotta);
+    box-shadow: var(--neo-shadow-sm);
+}
+
+/* Mapa da Dor */
+.step-instruction {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.pain-map-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+@media (max-width: 600px) {
+    .pain-map-wrapper {
+        grid-template-columns: 1fr;
+    }
+}
+
+.pain-svg-container {
+    border: 2px solid var(--color-border);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+    background-color: var(--color-bg);
+    box-shadow: var(--neo-shadow-sm);
+    display: flex;
+    justify-content: center;
+    max-height: 380px;
+}
+
+#body-map-svg {
+    height: 100%;
+    width: auto;
+    max-width: 180px;
+}
+
+.body-part {
+    fill: rgba(43, 42, 39, 0.15);
+    stroke: var(--color-border);
+    stroke-width: 2;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.body-part:hover, .body-part:focus {
+    fill: var(--color-coral);
+    opacity: 0.8;
+    outline: none;
+}
+
+.body-part.selected {
+    fill: var(--color-terracotta);
+}
+
+.pain-checkbox-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.pain-item-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.8rem;
+    border: 2px solid var(--color-border);
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    background-color: var(--color-bg);
+    transition: all 0.2s ease;
+}
+
+.pain-item-label input {
+    margin-right: 0.25rem;
+}
+
+.pain-item-label:hover {
+    border-color: var(--color-coral);
+    background-color: rgba(231, 122, 97, 0.1);
+}
+
+.pain-item-label.selected-label {
+    background-color: var(--color-coral);
+    color: var(--color-charcoal);
+}
+
+.main-complaint-input {
+    grid-column: 1 / -1;
+}
+
+/* Perguntas Médicas Sim/Não (Cards) */
+.medical-questions {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.question-card {
+    border: 2px solid var(--color-border);
+    border-radius: var(--border-radius);
+    padding: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    background-color: var(--color-bg);
+    box-shadow: var(--neo-shadow-sm);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+@media (max-width: 768px) {
+    .question-card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+}
+
+.question-info {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.question-icon {
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--color-border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.q-svg {
+    width: 22px;
+    height: 22px;
+    fill: var(--color-charcoal);
+}
+
+.question-text-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.question-label {
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.question-desc {
+    font-size: 0.85rem;
+    color: rgba(43, 42, 39, 0.8);
+}
+
+/* Wrapper de Respostas Sim/Não */
+.binary-options-wrapper {
+    display: flex;
+    gap: 0.75rem;
+    min-width: 150px;
+    justify-content: flex-end;
+}
+
+.binary-btn {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--color-border);
+    border-radius: 8px;
+    font-family: var(--font-primary);
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    background-color: var(--color-bg);
+    transition: all 0.15s ease;
+    text-align: center;
+}
+
+/* Cores Confortáveis de Resposta Positivo/Negativo */
+.binary-btn.btn-yes:hover, 
+.binary-btn.btn-yes:focus {
+    background-color: var(--color-terracotta);
+    color: white;
+    outline: none;
+}
+
+.binary-btn.btn-no:hover, 
+.binary-btn.btn-no:focus {
+    background-color: var(--color-charcoal);
+    color: var(--color-bg);
+    outline: none;
+}
+
+/* Botões Selecionados */
+.binary-btn.btn-yes.selected {
+    background-color: var(--color-terracotta);
+    color: white;
+    box-shadow: inset 0px 3px 6px rgba(0,0,0,0.2);
+}
+
+.binary-btn.btn-no.selected {
+    background-color: var(--color-charcoal);
+    color: var(--color-bg);
+    box-shadow: inset 0px 3px 6px rgba(0,0,0,0.2);
+}
+
+/* Resumo da Anamnese */
+.summary-card {
+    border: 2px dashed var(--color-border);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    background-color: rgba(43, 42, 39, 0.02);
+    margin-bottom: 1.5rem;
+}
+
+.summary-info-title {
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 2px solid var(--color-border);
+    padding-bottom: 0.5rem;
+}
+
+.summary-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.summary-details hr {
+    border: none;
+    border-top: 1px solid rgba(43, 42, 39, 0.15);
+    margin: 0.5rem 0;
+}
+
+/* Botões de Ação Final */
+.action-buttons-final {
+    display: flex;
+    justify-content: center;
+}
+
+.action-btn {
+    padding: 1rem 2rem;
+    border: 2px solid var(--color-border);
+    border-radius: 8px;
+    font-family: var(--font-primary);
+    font-weight: 800;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: all 0.2s;
+    box-shadow: var(--neo-shadow-sm);
+}
+
+.download-btn {
+    background-color: var(--color-mustard);
+    color: var(--color-charcoal);
+}
+
+.download-btn:hover {
+    background-color: var(--color-terracotta);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--neo-shadow);
+}
+
+.download-btn .icon {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+/* Botões de Navegação Inferior */
+.form-navigation {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+    border-top: 2px solid var(--color-border);
+    padding-top: 1.5rem;
+    gap: 1rem;
+}
+
+.nav-btn {
+    padding: 0.8rem 1.5rem;
+    border: 2px solid var(--color-border);
+    border-radius: 8px;
+    font-family: var(--font-primary);
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--color-bg);
+    transition: all 0.2s;
+    box-shadow: var(--neo-shadow-sm);
+}
+
+.nav-btn .icon {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.prev-btn:hover:not(.disabled) {
+    background-color: var(--color-coral);
+    transform: translateY(-2px);
+}
+
+.next-btn {
+    background-color: var(--color-terracotta);
+    color: white;
+}
+
+.next-btn:hover:not(.disabled) {
+    background-color: var(--color-mustard);
+    color: var(--color-charcoal);
+    transform: translateY(-2px);
+}
+
+.nav-btn.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none !important;
+}
+
+/* Rodapé */
+.main-footer {
+    max-width: 1200px;
+    margin: 2rem auto 0;
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: rgba(43, 42, 39, 0.7);
+    border-top: 2px solid rgba(43, 42, 39, 0.1);
+}
+
+/* Feedback visual de erros */
+.error-input {
+    border-color: var(--color-terracotta) !important;
+    background-color: rgba(200, 90, 50, 0.05) !important;
+    animation: shake 0.3s ease-in-out;
+}
+
+.error-card {
+    border-color: var(--color-terracotta) !important;
+    background-color: rgba(200, 90, 50, 0.03) !important;
+    animation: shake 0.3s ease-in-out;
+}
+
+.error-pulse {
+    animation: pulse-red 1.5s infinite;
+    padding: 0.5rem;
+    border-radius: 6px;
+    border: 2px dashed var(--color-terracotta);
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+
+@keyframes pulse-red {
+    0% { box-shadow: 0 0 0 0px rgba(200, 90, 50, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(200, 90, 50, 0); }
+    100% { box-shadow: 0 0 0 0px rgba(200, 90, 50, 0); }
+}
+
+.pdf-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 210mm;
+    background-color: #FFFFFF;
+    color: #2B2A27;
+    font-family: var(--font-primary);
+    padding: 20mm;
+    box-sizing: border-box;
+    z-index: -9999;
+}
+
+.pdf-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--color-terracotta);
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+.pdf-header-title h1 {
+    font-family: var(--font-display);
+    font-size: 24px;
+    color: var(--color-terracotta);
+    margin-bottom: 5px;
+}
+
+.pdf-subtitle {
+    font-size: 13px;
+    font-style: italic;
+    color: #666;
+}
+
+.pdf-header-therapist {
+    text-align: right;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.pdf-section {
+    margin-bottom: 25px;
+}
+
+.pdf-section-title {
+    font-size: 15px;
+    font-weight: 800;
+    text-transform: uppercase;
+    background-color: rgba(200, 90, 50, 0.08);
+    color: var(--color-terracotta);
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    border-left: 5px solid var(--color-terracotta);
+}
+
+.pdf-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+}
+
+.pdf-table td, .pdf-table th {
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    font-size: 13px;
+    text-align: left;
+}
+
+.pdf-table-questions th {
+    background-color: #f7f7f7;
+    font-weight: bold;
+}
+
+.pdf-consent-text {
+    font-size: 12px;
+    color: #555;
+    line-height: 1.5;
+    text-align: justify;
+    background-color: #fafafa;
+    padding: 10px;
+    border: 1px solid #eee;
+    border-radius: 4px;
+}
+
+.pdf-sig-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 50px;
+    border: none !important;
+}
+
+.pdf-sig-table td {
+    text-align: center;
+    font-size: 12px;
+    border: none !important;
+    padding: 0;
+}
+
+.pdf-sig-line {
+    border-top: 1.5px solid #2B2A27;
+    margin-bottom: 8px;
+    width: 100%;
+}
+
+/* CSS para Impressão PDF Limpo e Clínico */
+@media print {
+    body {
+        background-color: #FFFFFF;
+        color: #000000;
+        font-size: 11pt;
+        padding: 0;
+    }
+    
+    .accessibility-bar,
+    .milhazes-background,
+    .profile-card,
+    .progress-bar-container,
+    .form-navigation,
+    .action-buttons-final,
+    .main-footer {
+        display: none !important;
+    }
+
+    .main-layout {
+        display: block;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .form-container {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        min-height: auto;
+    }
+
+    .form-step {
+        display: block !important; /* Exibe todas as etapas na impressão */
+        page-break-inside: avoid;
+        margin-bottom: 2cm;
+    }
+
+    .step-header {
+        border-bottom: 2px solid #000000;
+        padding-bottom: 0.2cm;
+        margin-bottom: 0.5cm;
+    }
+
+    .step-icon-bg {
+        display: none;
+    }
+
+    .step-title {
+        font-size: 14pt;
+        color: #000000;
+    }
+
+    /* Oculta mapa interativo e deixa apenas a lista */
+    .pain-svg-container {
+        display: none !important;
+    }
+
+    .pain-map-wrapper {
+        display: block;
+    }
+
+    .pain-checkbox-grid {
+        display: block;
+    }
+
+    .pain-item-label {
+        border: none;
+        padding: 0;
+        margin-bottom: 0.2cm;
+    }
+
+    .pain-item-label input {
+        display: inline-block;
+    }
+
+    /* Ajusta os cards de perguntas médicas */
+    .medical-questions {
+        gap: 0.5cm;
+    }
+
+    .question-card {
+        border: 1px solid #CCCCCC;
+        box-shadow: none;
+        padding: 0.3cm;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .question-icon {
+        display: none;
+    }
+
+    .binary-options-wrapper {
+        min-width: auto;
+    }
+
+    .binary-btn {
+        border: 1px solid #000000;
+        padding: 0.1cm 0.4cm;
+        background: transparent;
+        color: #000000;
+    }
+
+    .binary-btn:not(.selected) {
+        opacity: 0.3;
+    }
+
+    /* Adiciona campo de Assinaturas */
+    #anamnese-form::after {
+        content: "\A\A\A\A_________________________________________\A Assinatura do Paciente\A\A\A\A_________________________________________\A Rosina Del Barrio - Massoterapeuta";
+        display: block;
+        white-space: pre-wrap;
+        margin-top: 3cm;
+        font-weight: bold;
+        text-align: center;
+        page-break-inside: avoid;
+    }
+}

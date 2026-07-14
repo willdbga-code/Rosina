@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rosina Del Barrio - Anamnese Massoterapia</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+    <!-- Fundo abstrato geométrico Beatriz Milhazes -->
+    <div class="milhazes-background" aria-hidden="true">
+        <div class="milhazes-circle circle-1"></div>
+        <div class="milhazes-circle circle-2"></div>
+        <div class="milhazes-circle circle-3"></div>
+        <div class="milhazes-circle circle-4"></div>
+        <div class="milhazes-stripe stripe-1"></div>
+        <div class="milhazes-stripe stripe-2"></div>
+    </div>
+
+    <!-- Barra Superior de Acessibilidade -->
+    <header class="accessibility-bar">
+        <div class="accessibility-container">
+            <span class="accessibility-title">Acessibilidade / Accesibilidad:</span>
+            <div class="accessibility-controls">
+                <button id="toggle-voice" class="acc-btn active" aria-pressed="true" data-tts="Ativar ou desativar leitura por voz automática">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6zm-2 16c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+                    <span>Voz Ativa</span>
+                </button>
+                <button id="toggle-contrast" class="acc-btn" aria-pressed="false" data-tts="Ativar alto contraste visual">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-15v14c3.31 0 6-2.69 6-6s-2.69-6-6-6z"/></svg>
+                    <span>Contraste</span>
+                </button>
+                <button id="increase-font" class="acc-btn" data-tts="Aumentar o tamanho do texto">
+                    <span class="font-indicator">A+</span>
+                </button>
+                <button id="decrease-font" class="acc-btn" data-tts="Diminuir o tamanho do texto">
+                    <span class="font-indicator">A-</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Layout Principal -->
+    <main class="main-layout">
+        <!-- Coluna da Apresentação de Rosina -->
+        <section class="profile-card" aria-labelledby="profile-name">
+            <div class="profile-frame">
+                <!-- Retrato Digital Beatriz Milhazes -->
+                <img src="assets/rosina_portrait.png" alt="Retrato artístico de Rosina Del Barrio em estilo colagem de Beatriz Milhazes, uma senhora de traços hispânicos e árabes, com cabelos pretos e olhar acolhedor" class="profile-img">
+                <div class="profile-decorative-overlay"></div>
+            </div>
+            
+            <div class="profile-content">
+                <h1 id="profile-name" class="profile-title" data-tts="Rosina Del Barrio. Massoterapeuta.">
+                    Rosina <span class="accent-text">Del Barrio</span>
+                </h1>
+                <p class="profile-subtitle" data-tts="Massoterapeuta recém-formada atuando em Pindamonhangaba.">
+                    Recém-formada em Massoterapia • Pindamonhangaba
+                </p>
+                <p class="profile-description" data-tts="Olá! Sou a Rosina. Desenvolvi esta ficha de anamnese acessível para garantir que seu atendimento seja seguro, personalizado e acolhedor. Se precisar, use o leitor de voz passando o mouse ou o dedo sobre as perguntas.">
+                    <strong>Olá!</strong> Seja muito bem-vindo(a). Meu compromisso é oferecer um toque terapêutico seguro e acolhedor. Esta ficha de anamnese acessível nos ajuda a entender sua saúde para planejar a melhor massagem para você.
+                </p>
+                <div class="profile-badge">
+                    <svg class="icon inline-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                    <span>Dúvidas? Passe o mouse para ouvir!</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Coluna do Formulário de Anamnese -->
+        <section class="form-container" aria-labelledby="form-heading">
+            <h2 id="form-heading" class="sr-only">Formulário de Anamnese Acessível</h2>
+            
+            <!-- Barra de Progresso Visual e Falada -->
+            <div class="progress-bar-container" aria-label="Progresso do formulário">
+                <div class="progress-steps" id="progress-steps-list">
+                    <span class="progress-indicator-text" id="progress-text" data-tts="Passo 1 de 6: Termo de Consentimento">Passo 1 de 6</span>
+                </div>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="progress-bar-fill" style="width: 16.6%;"></div>
+                </div>
+            </div>
+
+            <!-- Fórmulário Multi-Etapas -->
+            <form id="anamnese-form" novalidate>
+                
+                <!-- ETAPA 1: CONSENTIMENTO LGPD -->
+                <div class="form-step active" id="step-1" data-step-name="Termo de Consentimento">
+                    <div class="step-header">
+                        <div class="step-icon-bg color-block-1">
+                            <svg class="step-header-icon" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+                        </div>
+                        <h3 class="step-title" data-tts="Termo de Consentimento e Privacidade. Lei Geral de Proteção de Dados.">Termo de Privacidade (LGPD)</h3>
+                    </div>
+
+                    <div class="step-body">
+                        <p class="lgpd-text" data-tts="Seus dados de saúde são valiosos e sensíveis. Ao preencher este formulário, você aceita que eles sejam utilizados exclusivamente por mim, Rosina, para fins de segurança na sua massagem. Nenhum dado é enviado para servidores externos. Você poderá baixar o arquivo em formato PDF após a finalização.">
+                            Para sua segurança jurídica e médica, precisamos do seu consentimento para o tratamento dos seus dados de saúde (dados sensíveis), conforme a <strong>Lei Geral de Proteção de Dados (LGPD)</strong> do Brasil.
+                            <br><br>
+                            Seus dados serão utilizados <strong>exclusivamente</strong> por Rosina Del Barrio para avaliar riscos à sua saúde durante a sessão de massoterapia. Os dados são processados de forma estritamente local em seu dispositivo e <strong>não são transmitidos para servidores externos</strong>.
+                        </p>
+                        
+                        <div class="consent-checkbox-wrapper">
+                            <label for="consent-check" class="custom-checkbox-label" data-tts="Selecione para aceitar: Eu li e concordo com o termo de uso dos meus dados.">
+                                <input type="checkbox" id="consent-check" name="consentLGPD" required>
+                                <span class="checkbox-box"></span>
+                                <span class="checkbox-text">Eu li e autorizo Rosina Del Barrio a utilizar meus dados de saúde para fins de anamnese massoterapêutica.</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ETAPA 2: IDENTIFICAÇÃO -->
+                <div class="form-step" id="step-2" data-step-name="Identificação do Paciente">
+                    <div class="step-header">
+                        <div class="step-icon-bg color-block-2">
+                            <svg class="step-header-icon" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                        </div>
+                        <h3 class="step-title" data-tts="Identificação pessoal.">Identificação Pessoal</h3>
+                    </div>
+
+                    <div class="step-body grid-fields">
+                        <div class="input-group">
+                            <label for="input-name" data-tts="Qual é o seu nome completo? Digite no campo abaixo.">Nome Completo</label>
+                            <input type="text" id="input-name" name="name" placeholder="Ex: Maria da Silva" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="input-phone" data-tts="Qual é o seu telefone de contato? Digite com D D D no campo abaixo.">Telefone de Contato</label>
+                            <input type="tel" id="input-phone" name="phone" placeholder="Ex: (12) 99999-9999" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="input-emergency" data-tts="Nome do contato de emergência e telefone. Em caso de necessidade, quem devemos contatar?">Contato de Emergência</label>
+                            <input type="text" id="input-emergency" name="emergency" placeholder="Ex: João (Filho) - (12) 98888-8888" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ETAPA 3: QUEIXA PRINCIPAL E MAPA DA DOR -->
+                <div class="form-step" id="step-3" data-step-name="Mapa da Dor e Tensão">
+                    <div class="step-header">
+                        <div class="step-icon-bg color-block-3">
+                            <svg class="step-header-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                        </div>
+                        <h3 class="step-title" data-tts="Onde você sente dor ou tensão? Selecione as partes do corpo na figura abaixo ou na lista de botões.">Mapa de Dor e Tensão</h3>
+                    </div>
+
+                    <div class="step-body">
+                        <p class="step-instruction" data-tts="Clique ou toque nas regiões do corpo onde você sente desconforto ou dor.">
+                            Selecione as regiões onde você sente dor, tensão ou desconforto.
+                        </p>
+
+                        <div class="pain-map-wrapper">
+                            <!-- Visual Body Map (SVG Interativo) -->
+                            <div class="pain-svg-container">
+                                <svg id="body-map-svg" viewBox="0 0 200 400" aria-label="Diagrama do corpo humano dividido em regiões selecionáveis">
+                                    <!-- Head/Cabeça -->
+                                    <path d="M100,20 C85,20 85,55 100,55 C115,55 115,20 100,20 Z" class="body-part" data-part="cabeça" tabindex="0" role="checkbox" aria-checked="false" aria-label="Cabeça" />
+                                    <!-- Neck/Pescoço -->
+                                    <path d="M92,55 L108,55 L106,65 L94,65 Z" class="body-part" data-part="pescoço" tabindex="0" role="checkbox" aria-checked="false" aria-label="Pescoço e Cervical" />
+                                    <!-- Shoulders/Ombros -->
+                                    <path d="M70,65 L130,65 L140,85 L60,85 Z" class="body-part" data-part="ombros" tabindex="0" role="checkbox" aria-checked="false" aria-label="Ombros e Trapézio" />
+                                    <!-- Upper Back/Costas Superior -->
+                                    <path d="M72,85 L128,85 L125,140 L75,140 Z" class="body-part" data-part="costas" tabindex="0" role="checkbox" aria-checked="false" aria-label="Costas" />
+                                    <!-- Lower Back/Lombar -->
+                                    <path d="M75,140 L125,140 L120,180 L80,180 Z" class="body-part" data-part="lombar" tabindex="0" role="checkbox" aria-checked="false" aria-label="Lombar" />
+                                    <!-- Left Arm/Braço Esquerdo -->
+                                    <path d="M60,85 L72,85 L75,140 L65,180 L50,180 L55,120 Z" class="body-part" data-part="braços" tabindex="0" role="checkbox" aria-checked="false" aria-label="Braço Esquerdo" />
+                                    <!-- Right Arm/Braço Direito -->
+                                    <path d="M140,85 L128,85 L125,140 L135,180 L150,180 L145,120 Z" class="body-part" data-part="braços" tabindex="0" role="checkbox" aria-checked="false" aria-label="Braço Direito" />
+                                    <!-- Left Leg/Perna Esquerda -->
+                                    <path d="M80,180 L100,180 L100,340 L85,340 L80,260 Z" class="body-part" data-part="pernas" tabindex="0" role="checkbox" aria-checked="false" aria-label="Perna Esquerda" />
+                                    <!-- Right Leg/Perna Direita -->
+                                    <path d="M100,180 L120,180 L120,340 L115,340 L100,340 Z" class="body-part" data-part="pernas" tabindex="0" role="checkbox" aria-checked="false" aria-label="Perna Direita" />
+                                    <!-- Left Foot/Pé Esquerdo -->
+                                    <path d="M85,340 L100,340 L97,360 L80,360 Z" class="body-part" data-part="pés" tabindex="0" role="checkbox" aria-checked="false" aria-label="Pé Esquerdo" />
+                                    <!-- Right Foot/Pé Direito -->
+                                    <path d="M100,340 L115,340 L120,360 L103,360 Z" class="body-part" data-part="pés" tabindex="0" role="checkbox" aria-checked="false" aria-label="Pé Direito" />
+                                </svg>
+                            </div>
+
+                            <!-- Text checkboxes as accessible fallback and active status -->
+                            <div class="pain-list">
+                                <span class="sr-only">Selecione as partes abaixo caso não consiga utilizar o mapa visual:</span>
+                                <div class="pain-checkbox-grid">
+                                    <label class="pain-item-label" data-part-ref="cabeça" data-tts="Cabeça.">
+                                        <input type="checkbox" name="pain_location" value="Cabeça">
+                                        <span>Cabeça</span>
+                                    </label>
+                                    <label class="pain-item-label" data-part-ref="pescoço" data-tts="Pescoço e Cervical.">
+                                        <input type="checkbox" name="pain_location" value="Pescoço">
+                                        <span>Pescoço</span>
+                                    </label>
+                                    <label class="pain-item-label" data-part-ref="ombros" data-tts="Ombros.">
+                                        <input type="checkbox" name="pain_location" value="Ombros">
+                                        <span>Ombros</span>
+                                    </label>
+                                    <label class="pain-item-label" data-part-ref="costas" data-tts="Costas.">
+                                        <input type="checkbox" name="pain_location" value="Costas">
+                                        <span>Costas</span>
+                                    </label>
+                                    <label class="pain-item-label" data-part-ref="lombar" data-tts="Lombar.">
+                                        <input type="checkbox" name="pain_location" value="Lombar">
+                                        <span>Lombar</span>
+                                    </label>
+                                    <label class="pain-item-label" data-part-ref="braços" data-tts="Braços e Mãos.">
+                                        <input type="checkbox" name="pain_location" value="Braços">
+                                        <span>Braços / Mãos</span>
+                                    </label>
+                                    <label class="pain-item-label" data-part-ref="pernas" data-tts="Pernas.">
+                                        <input type="checkbox" name="pain_location" value="Pernas">
+                                        <span>Pernas</span>
+                                    </label>
+                                    <label class="pain-item-label" data-part-ref="pés" data-tts="Pés.">
+                                        <input type="checkbox" name="pain_location" value="Pés">
+                                        <span>Pés</span>
+                                    </label>
+                                </div>
+                                <div class="input-group main-complaint-input">
+                                    <label for="input-complaint" data-tts="Quer descrever melhor o que sente? Digite no campo abaixo.">Descrição Adicional (Opcional)</label>
+                                    <input type="text" id="input-complaint" name="complaint" placeholder="Ex: Dor constante ao levantar peso">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ETAPA 4: HISTÓRICO DE SAÚDE - CONTRAINDICAÇÕES CRÍTICAS -->
+                <div class="form-step" id="step-4" data-step-name="Histórico Crítico">
+                    <div class="step-header">
+                        <div class="step-icon-bg color-block-4">
+                            <svg class="step-header-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                        </div>
+                        <h3 class="step-title" data-tts="Perguntas importantes sobre contraindicações da massagem. Responda sim ou não.">Cuidados Críticos</h3>
+                    </div>
+
+                    <div class="step-body medical-questions">
+                        <!-- Pergunta 1: Trombose ou Varizes Graves -->
+                        <div class="question-card" data-card-id="q-trombose">
+                            <div class="question-info">
+                                <div class="question-icon color-block-1">
+                                    <svg viewBox="0 0 24 24" class="q-svg"><path d="M10 21c-.55 0-1-.45-1-1v-4.18c-1.35-.94-2-2.43-2-3.82V5.5C7 3.57 8.57 2 10.5 2S14 3.57 14 5.5v2.85c0 1.25-.56 2.5-1.5 3.32V20c0 .55-.45 1-1 1h-1.5z"/></svg>
+                                </div>
+                                <div class="question-text-block">
+                                    <h4 class="question-label" id="lbl-trombose" data-tts="Você tem trombose, varizes graves ou feridas expostas nas pernas?">Trombose ou Varizes Graves?</h4>
+                                    <p class="question-desc">O toque profundo em áreas com trombos pode ser perigoso e requer cuidados extremos.</p>
+                                </div>
+                            </div>
+                            <div class="binary-options-wrapper" role="radiogroup" aria-labelledby="lbl-trombose">
+                                <button type="button" class="binary-btn btn-yes" data-value="Sim" data-name="trombose" aria-label="Sim para trombose" data-tts-pos="Sim, eu tenho trombose ou varizes graves.">Sim</button>
+                                <button type="button" class="binary-btn btn-no" data-value="Não" data-name="trombose" aria-label="Não para trombose" data-tts-neg="Não, eu não tenho trombose ou varizes.">Não</button>
+                                <input type="hidden" name="trombose" required>
+                            </div>
+                        </div>
+
+                        <!-- Pergunta 2: Problemas Cardíacos / Marca-passo -->
+                        <div class="question-card" data-card-id="q-coracao">
+                            <div class="question-info">
+                                <div class="question-icon color-block-2">
+                                    <svg viewBox="0 0 24 24" class="q-svg"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                                </div>
+                                <div class="question-text-block">
+                                    <h4 class="question-label" id="lbl-coracao" data-tts="Você possui problemas cardíacos, pressão alta descontrolada ou usa marca-passo?">Cardiopatias ou Marca-passo?</h4>
+                                    <p class="question-desc">A massagem estimula a circulação e o retorno venoso, afetando o esforço do coração.</p>
+                                </div>
+                            </div>
+                            <div class="binary-options-wrapper" role="radiogroup" aria-labelledby="lbl-coracao">
+                                <button type="button" class="binary-btn btn-yes" data-value="Sim" data-name="cardiaco" aria-label="Sim para problemas cardíacos" data-tts-pos="Sim, possuo problemas cardíacos ou marca-passo.">Sim</button>
+                                <button type="button" class="binary-btn btn-no" data-value="Não" data-name="cardiaco" aria-label="Não para problemas cardíacos" data-tts-neg="Não, não possuo problemas cardíacos.">Não</button>
+                                <input type="hidden" name="cardiaco" required>
+                            </div>
+                        </div>
+
+                        <!-- Pergunta 3: Febre ou Infeções Recentes -->
+                        <div class="question-card" data-card-id="q-febre">
+                            <div class="question-info">
+                                <div class="question-icon color-block-3">
+                                    <svg viewBox="0 0 24 24" class="q-svg"><path d="M15 13V5c0-1.66-1.34-3-3-3S9 3.34 9 5v8c-1.21.91-2 2.37-2 4 0 2.76 2.24 5 5 5s5-2.24 5-5c0-1.63-.79-3.09-2-4zm-3-9c.55 0 1 .45 1 1v3h-2V5c0-.55.45-1 1-1z"/></svg>
+                                </div>
+                                <div class="question-text-block">
+                                    <h4 class="question-label" id="lbl-febre" data-tts="Você está com febre, infecção ativa, ou inflamação aguda no corpo hoje?">Febre ou Infecções Ativas?</h4>
+                                    <p class="question-desc">A massagem acelera o metabolismo e pode disseminar patógenos pelo sistema linfático.</p>
+                                </div>
+                            </div>
+                            <div class="binary-options-wrapper" role="radiogroup" aria-labelledby="lbl-febre">
+                                <button type="button" class="binary-btn btn-yes" data-value="Sim" data-name="febre" aria-label="Sim para febre" data-tts-pos="Sim, estou com febre ou infecção hoje.">Sim</button>
+                                <button type="button" class="binary-btn btn-no" data-value="Não" data-name="febre" aria-label="Não para febre" data-tts-neg="Não, não tenho febre ou infecções hoje.">Não</button>
+                                <input type="hidden" name="febre" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ETAPA 5: HISTÓRICO DE SAÚDE - OUTRAS CONDIÇÕES -->
+                <div class="form-step" id="step-5" data-step-name="Outras Condições">
+                    <div class="step-header">
+                        <div class="step-icon-bg color-block-5">
+                            <svg class="step-header-icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+                        </div>
+                        <h3 class="step-title" data-tts="Outras condições importantes. Por favor, responda sim ou não para cada uma.">Outras Condições de Saúde</h3>
+                    </div>
+
+                    <div class="step-body medical-questions">
+                        <!-- Pergunta 4: Gravidez -->
+                        <div class="question-card" data-card-id="q-gravidez">
+                            <div class="question-info">
+                                <div class="question-icon color-block-4">
+                                    <svg viewBox="0 0 24 24" class="q-svg"><path d="M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm2.07 15.75l-.9-4.2C14.7 12.8 16 11.07 16 9c0-2.21-1.79-4-4-4S8 6.79 8 9c0 2.07 1.3 3.8 2.83 4.55l-.9 4.2c-.22.95.5 1.75 1.45 1.75h1.24c.95 0 1.67-.8 1.45-1.75z"/></svg>
+                                </div>
+                                <div class="question-text-block">
+                                    <h4 class="question-label" id="lbl-gravidez" data-tts="Você é gestante ou suspeita estar grávida?">Está Grávida ou Suspeita?</h4>
+                                    <p class="question-desc">Massagens requerem posições adaptadas e técnicas específicas (especialmente no 1º trimestre).</p>
+                                </div>
+                            </div>
+                            <div class="binary-options-wrapper" role="radiogroup" aria-labelledby="lbl-gravidez">
+                                <button type="button" class="binary-btn btn-yes" data-value="Sim" data-name="gestante" aria-label="Sim para gestação" data-tts-pos="Sim, estou gestante ou suspeito estar.">Sim</button>
+                                <button type="button" class="binary-btn btn-no" data-value="Não" data-name="gestante" aria-label="Não para gestação" data-tts-neg="Não, não estou grávida.">Não</button>
+                                <input type="hidden" name="gestante" required>
+                            </div>
+                        </div>
+
+                        <!-- Pergunta 5: Cirurgias ou Fraturas recentes -->
+                        <div class="question-card" data-card-id="q-cirurgia">
+                            <div class="question-info">
+                                <div class="question-icon color-block-5">
+                                    <svg viewBox="0 0 24 24" class="q-svg"><path d="M17 19.22H5V5h12v3h2V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14.22c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-3h-2v3zM19 10.5c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5-1.5.67-1.5 1.5.67 1.5 1.5 1.5zm-5.75 3.3L12 11.23l-1.25 2.57L8 14.5l2.25 2.25L9.5 20l2.5-1.5 2.5 1.5-.75-3.25L16 14.5l-2.75-.7z"/></svg>
+                                </div>
+                                <div class="question-text-block">
+                                    <h4 class="question-label" id="lbl-cirurgia" data-tts="Você passou por cirurgia recente, fratura de ossos ou tem pinos e placas metálicas?">Cirurgias, Fraturas ou Pinos?</h4>
+                                    <p class="question-desc">Regiões em cicatrização pós-cirúrgica ou consolidação óssea não devem sofrer pressão direta.</p>
+                                </div>
+                            </div>
+                            <div class="binary-options-wrapper" role="radiogroup" aria-labelledby="lbl-cirurgia">
+                                <button type="button" class="binary-btn btn-yes" data-value="Sim" data-name="cirurgias" aria-label="Sim para cirurgias recentes" data-tts-pos="Sim, tive cirurgias ou fraturas recentes ou tenho pinos.">Sim</button>
+                                <button type="button" class="binary-btn btn-no" data-value="Não" data-name="cirurgias" aria-label="Não para cirurgias recentes" data-tts-neg="Não, não passei por cirurgias ou fraturas recentes.">Não</button>
+                                <input type="hidden" name="cirurgias" required>
+                            </div>
+                        </div>
+
+                        <!-- Pergunta 6: Alergias -->
+                        <div class="question-card" data-card-id="q-alergia">
+                            <div class="question-info">
+                                <div class="question-icon color-block-1">
+                                    <svg viewBox="0 0 24 24" class="q-svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 16.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5-1.5-.67-1.5-1.5zm-5.5-1c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5-1.5-.67-1.5-1.5zm1.5-6.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5-1.5-.67-1.5-1.5z"/></svg>
+                                </div>
+                                <div class="question-text-block">
+                                    <h4 class="question-label" id="lbl-alergia" data-tts="Você tem alergias na pele ou reações a óleos essenciais, cremes ou fragrâncias?">Alergia a Cremes ou Óleos?</h4>
+                                    <p class="question-desc">Se necessário, utilizaremos produtos hipoalergênicos ou neutros sem perfume na sessão.</p>
+                                </div>
+                            </div>
+                            <div class="binary-options-wrapper" role="radiogroup" aria-labelledby="lbl-alergia">
+                                <button type="button" class="binary-btn btn-yes" data-value="Sim" data-name="alergias" aria-label="Sim para alergias" data-tts-pos="Sim, tenho alergia a óleos ou cremes de massagem.">Sim</button>
+                                <button type="button" class="binary-btn btn-no" data-value="Não" data-name="alergias" aria-label="Não para alergias" data-tts-neg="Não, não tenho alergia a produtos corporais.">Não</button>
+                                <input type="hidden" name="alergias" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ETAPA 6: RESUMO E EXPORTAÇÃO -->
+                <div class="form-step" id="step-6" data-step-name="Finalização">
+                    <div class="step-header">
+                        <div class="step-icon-bg color-block-6">
+                            <svg class="step-header-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                        </div>
+                        <h3 class="step-title" data-tts="Tudo pronto. Verifique o resumo abaixo e salve seu relatório da anamnese.">Revisão e Conclusão</h3>
+                    </div>
+
+                    <div class="step-body">
+                        <div id="anamnese-summary" class="summary-card">
+                            <p class="summary-info-title" data-tts="Resumo dos seus dados:"><strong>Resumo das Informações:</strong></p>
+                            <div class="summary-details">
+                                <p><strong>Nome:</strong> <span id="sum-name">-</span></p>
+                                <p><strong>Contato:</strong> <span id="sum-phone">-</span></p>
+                                <p><strong>Emergência:</strong> <span id="sum-emergency">-</span></p>
+                                <p><strong>Pontos de Dor:</strong> <span id="sum-pain">-</span></p>
+                                <hr>
+                                <p><strong>Trombose/Varizes?</strong> <span id="sum-trombose">-</span></p>
+                                <p><strong>Problema Cardíaco/Marca-passo?</strong> <span id="sum-cardiaco">-</span></p>
+                                <p><strong>Febre/Infecção?</strong> <span id="sum-febre">-</span></p>
+                                <p><strong>Gestante?</strong> <span id="sum-gestante">-</span></p>
+                                <p><strong>Cirurgia/Fratura recente?</strong> <span id="sum-cirurgias">-</span></p>
+                                <p><strong>Alergia a Cremes/Óleos?</strong> <span id="sum-alergias">-</span></p>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons-final">
+                            <button type="button" id="print-pdf-btn" class="action-btn download-btn" data-tts="Clique para gerar e imprimir o PDF da sua anamnese.">
+                                <svg class="icon" viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+                                <span>Salvar em PDF</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botões de Navegação -->
+                <div class="form-navigation">
+                    <button type="button" id="prev-btn" class="nav-btn prev-btn disabled" aria-disabled="true" data-tts="Voltar para a etapa anterior.">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                        <span>Voltar</span>
+                    </button>
+                    <button type="button" id="next-btn" class="nav-btn next-btn" data-tts="Avançar para a próxima etapa.">
+                        <span>Avançar</span>
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                    </button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>© 2026 Rosina Del Barrio - Massoterapia • Pindamonhangaba/SP. Todos os direitos reservados. Ficha de Anamnese em Conformidade com a LGPD e Práticas Clínicas.</p>
+    </footer>
+
+    <!-- Template Oculto para Geração do PDF -->
+    <div id="pdf-template" class="pdf-container" style="display: none;">
+        <div class="pdf-header">
+            <div class="pdf-header-title">
+                <h1>Ficha de Anamnese Massoterapêutica</h1>
+                <p class="pdf-subtitle">Atendimento Clínico Personalizado</p>
+            </div>
+            <div class="pdf-header-therapist">
+                <strong>Dra. Rosina Del Barrio</strong><br>
+                <span>Massoterapeuta Profissional</span><br>
+                <span>Pindamonhangaba, SP</span>
+            </div>
+        </div>
+
+        <div class="pdf-section">
+            <h2 class="pdf-section-title">1. Identificação do Paciente</h2>
+            <table class="pdf-table">
+                <tr>
+                    <td style="width: 30%;"><strong>Nome Completo:</strong></td>
+                    <td><span id="pdf-name">-</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Telefone de Contato:</strong></td>
+                    <td><span id="pdf-phone">-</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Contato de Emergência:</strong></td>
+                    <td><span id="pdf-emergency">-</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Data de Preenchimento:</strong></td>
+                    <td><span id="pdf-date">-</span></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="pdf-section">
+            <h2 class="pdf-section-title">2. Queixa Principal e Áreas de Dor/Tensão</h2>
+            <table class="pdf-table">
+                <tr>
+                    <td style="width: 30%;"><strong>Pontos de Dor Relatados:</strong></td>
+                    <td><span id="pdf-pain">-</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Descrição da Queixa:</strong></td>
+                    <td><span id="pdf-complaint">-</span></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="pdf-section">
+            <h2 class="pdf-section-title">3. Histórico de Saúde & Contraindicações</h2>
+            <table class="pdf-table pdf-table-questions">
+                <thead>
+                    <tr>
+                        <th>Condição Avaliada</th>
+                        <th style="width: 25%; text-align: center;">Resposta do Paciente</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Trombose Venosa Profunda (TVP) ou Varizes Graves?</td>
+                        <td style="text-align: center; font-weight: bold;"><span id="pdf-trombose">-</span></td>
+                    </tr>
+                    <tr>
+                        <td>Cardiopatias (Problemas cardíacos, Pressão descontrolada, Marca-passo)?</td>
+                        <td style="text-align: center; font-weight: bold;"><span id="pdf-cardiaco">-</span></td>
+                    </tr>
+                    <tr>
+                        <td>Febre ou Infecções Ativas no corpo hoje?</td>
+                        <td style="text-align: center; font-weight: bold;"><span id="pdf-febre">-</span></td>
+                    </tr>
+                    <tr>
+                        <td>Gestante ou Suspeita de Gravidez?</td>
+                        <td style="text-align: center; font-weight: bold;"><span id="pdf-gestante">-</span></td>
+                    </tr>
+                    <tr>
+                        <td>Cirurgias Recentes, Fraturas ou Pinos/Placas metálicas?</td>
+                        <td style="text-align: center; font-weight: bold;"><span id="pdf-cirurgias">-</span></td>
+                    </tr>
+                    <tr>
+                        <td>Alergias na pele, cremes, óleos ou essências?</td>
+                        <td style="text-align: center; font-weight: bold;"><span id="pdf-alergias">-</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pdf-section">
+            <h2 class="pdf-section-title">4. Consentimento e Privacidade (LGPD)</h2>
+            <p class="pdf-consent-text">
+                O paciente declarou ciência e autorizou expressamente o tratamento de seus dados sensíveis de saúde fornecidos nesta anamnese para fins exclusivos de segurança e personalização do atendimento massoterapêutico de Rosina Del Barrio, em total conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).
+            </p>
+        </div>
+
+        <table class="pdf-sig-table">
+            <tr>
+                <td style="width: 45%;">
+                    <div class="pdf-sig-line"></div>
+                    <p>Assinatura do Paciente</p>
+                </td>
+                <td style="width: 10%;"></td>
+                <td style="width: 45%;">
+                    <div class="pdf-sig-line"></div>
+                    <p>Rosina Del Barrio<br>Massoterapeuta</p>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Scripts do App -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="app.js?v=5"></script>
+</body>
+</html>
