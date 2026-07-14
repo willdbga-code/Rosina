@@ -836,6 +836,8 @@ body.high-contrast .milhazes-background {
 .action-buttons-final {
     display: flex;
     justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
 }
 
 .action-btn {
@@ -866,6 +868,24 @@ body.high-contrast .milhazes-background {
 }
 
 .download-btn .icon {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+.whatsapp-btn {
+    background-color: #25D366;
+    color: white;
+}
+
+.whatsapp-btn:hover {
+    background-color: #128C7E;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--neo-shadow);
+}
+
+.whatsapp-btn .icon {
     width: 22px;
     height: 22px;
     fill: currentColor;

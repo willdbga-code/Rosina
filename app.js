@@ -497,6 +497,59 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 150);
     });
 
+    // --- ENVIO DA FICHA VIA WHATSAPP ---
+    const whatsappBtn = document.getElementById('whatsapp-btn');
+    whatsappBtn.addEventListener('click', () => {
+        playSuccessSound();
+        speakText("Redirecionando para o WhatsApp.");
+        
+        const nameVal = document.getElementById('input-name').value || 'Não informado';
+        const phoneVal = document.getElementById('input-phone').value || 'Não informado';
+        const emergencyVal = document.getElementById('input-emergency').value || 'Não informado';
+        const complaintVal = document.getElementById('input-complaint').value || 'Nenhuma queixa adicional descrita.';
+
+        const painSpots = [];
+        painCheckboxes.forEach(cb => {
+            if (cb.checked) painSpots.push(cb.value);
+        });
+        const painVal = painSpots.length > 0 ? painSpots.join(', ') : 'Nenhuma';
+
+        const tromboseVal = document.querySelector('input[name="trombose"]').value || 'Não respondido';
+        const cardiacoVal = document.querySelector('input[name="cardiaco"]').value || 'Não respondido';
+        const febreVal = document.querySelector('input[name="febre"]').value || 'Não respondido';
+        const gestanteVal = document.querySelector('input[name="gestante"]').value || 'Não respondido';
+        const cirurgiasVal = document.querySelector('input[name="cirurgias"]').value || 'Não respondido';
+        const alergiasVal = document.querySelector('input[name="alergias"]').value || 'Não respondido';
+        
+        const text = `*FICHA DE ANAMNESE - MASSOTERAPIA*
+*Dra. Rosina Del Barrio*
+----------------------------------
+*1. IDENTIFICAÇÃO*
+• Nome: ${nameVal}
+• Contato: ${phoneVal}
+• Emergência: ${emergencyVal}
+• Data: ${new Date().toLocaleDateString('pt-BR')}
+
+*2. QUEIXA PRINCIPAL*
+• Áreas de Dor: ${painVal}
+• Detalhes: ${complaintVal}
+
+*3. HISTÓRICO DE SAÚDE*
+• Trombose/Varizes? ${tromboseVal}
+• Cardiopatia/Marca-passo? ${cardiacoVal}
+• Febre/Infecção hoje? ${febreVal}
+• Gestante? ${gestanteVal}
+• Cirurgias/Fraturas? ${cirurgiasVal}
+• Alergia a cremes/óleos? ${alergiasVal}
+
+*4. CONSENTIMENTO (LGPD)*
+• Paciente declarou consentimento para tratamento de dados sensíveis de saúde em conformidade com a LGPD.`;
+
+        const encodedText = encodeURIComponent(text);
+        const url = `https://api.whatsapp.com/send?phone=5512991832163&text=${encodedText}`;
+        window.open(url, '_blank');
+    });
+
     // Remove classes de erro ao digitar nos campos
     document.querySelectorAll('input').forEach(input => {
         input.addEventListener('input', () => {
